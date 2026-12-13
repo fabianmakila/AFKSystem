@@ -19,6 +19,7 @@ dependencies {
 
 paperPluginYaml {
 	main = "fi.fabianadrian.afksystem.plugin.AFKSystem"
+	name = rootProject.name
 	website = "https://modrinth.com/project/afksystem"
 	author = "FabianAdrian"
 	apiVersion = "1.21.11"
@@ -46,5 +47,10 @@ paperPluginYaml {
 tasks {
 	build {
 		dependsOn(shadowJar)
+	}
+	shadowJar {
+		archiveBaseName.set(rootProject.name)
+		archiveClassifier.set("")
+		destinationDirectory.set(rootProject.layout.buildDirectory.dir("libs"))
 	}
 }
